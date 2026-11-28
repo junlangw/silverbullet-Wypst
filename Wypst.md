@@ -30,7 +30,7 @@ files:
 ---
 
 # Silverbullet Wypst
-Renders `$ ... $` (inline) and `$$ ... $$` (block) math. Typst uses [wypst](https://github.com/0xpapercut/wypst), LaTeX uses [KaTeX](https://katex.org/).
+Renders `$ ... $` (inline) and `$$ ... $$` (block) math. Typst uses [wypst](https://github.com/0xpapercut/wypst) or [kern](https://github.com/tejasprabhune/kern), LaTeX uses [KaTeX](https://katex.org/).
 
 A formula with a LaTeX command (a backslash followed by a non-space character, like `\pi`) is LaTeX. Everything else is Typst. This rule follows the Logseq plugin [logseq-wypst](https://github.com/luh-05/logseq-wypst).
 
@@ -39,6 +39,15 @@ To render everything as Typst, turn off "Detect LaTeX" in `Configuration: Open`,
 ```lua
 config.set("silverbulletWypst.detectLatex", false)
 ```
+
+To pick the Typst renderer, change "Typst renderer" in `Configuration: Open`, or set this in CONFIG:
+
+```lua
+config.set("silverbulletWypst.typstRenderer", "kern")
+```
+
+- `wypst` (default) is built on the Typst 0.10 parser, but it is no longer maintained and does not support some syntax, such as primes (`S'`). Write `S^prime` instead, or use kern.
+- `kern` is a small JavaScript renderer for Typst 0.14 math. It is newer and still before version 1.0. It renders with the browser's MathML support. It is not bundled: the first Typst formula loads it (71 KB) from the fastest of jsDelivr, unpkg and esm.sh, so that needs an internet connection.
 
 ## Examples
 Typst: $sum_(n >= 1) 1/n^2 = pi^2/6$
@@ -50,7 +59,7 @@ integral_(-infinity)^infinity e^(-x^2) dif x = sqrt(pi)
 $$
 
 ## Info
-The current $\KaTeX$ version is ${latex.katex.version}. wypst is 0.0.8 (Typst 0.10).
+The current $\KaTeX$ version is ${latex.katex.version}. wypst is 0.0.8 (Typst 0.10). kern is 0.2.0 (Typst 0.14).
 
 ## Syntax
 ```space-lua
@@ -96,6 +105,13 @@ config.define("silverbulletWypst", {
       description = "Render formulas with a LaTeX command (like \\pi) with KaTeX. Turn off to render everything as Typst.",
       ui = { category = "Silverbullet Wypst", label = "Detect LaTeX" },
     },
+    typstRenderer = {
+      type = "string",
+      enum = { "wypst", "kern" },
+      default = "wypst",
+      description = "Library that renders Typst formulas.",
+      ui = { category = "Silverbullet Wypst", label = "Typst renderer" },
+    },
   },
 })
 ```
@@ -108,11 +124,12 @@ latex = {
 
 -- LaTeX if the expression has a command (a backslash followed by a non-space), otherwise Typst.
 -- Setting silverbulletWypst.detectLatex to false renders everything as Typst.
+-- silverbulletWypst.typstRenderer picks the Typst renderer: "wypst" or "kern".
 local function renderToString(expression, options)
   if config.get("silverbulletWypst.detectLatex", true) and string.find(expression, "\\%S") then
     return latex.katex.renderToString(expression, options)
   end
-  return latex.typst.renderToString(expression, options)
+  return latex.typst.renderToString(expression, options, config.get("silverbulletWypst.typstRenderer", "wypst"))
 end
 
 function latex.inline(expression)

@@ -23,5 +23,7 @@ To render everything as Typst, turn off "Detect LaTeX" in `Configuration: Open`,
 config.set("silverbulletWypst.detectLatex", false)
 ```
 
+Typst can be rendered with wypst (the default) or [kern](https://github.com/tejasprabhune/kern), a newer renderer for Typst 0.14 math. Pick one with "Typst renderer" in `Configuration: Open`, or with `config.set("silverbulletWypst.typstRenderer", "kern")`. kern loads from a CDN on first use, so it needs an internet connection.
+
 ## License
 MIT. Bundled code keeps its own license: wypst (MIT), KaTeX (MIT), Typst (Apache-2.0). The license files are in `Silverbullet-Wypst/`.
