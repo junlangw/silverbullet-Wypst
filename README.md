@@ -1,4 +1,8 @@
 # Silverbullet Wypst
+
+> [!NOTE]
+> You may also want to look at similar libraries, such as [SBTypstMath](https://github.com/jasinco/SBTypstMath). It bundles the full Typst compiler (about 30 MB), so the first download may take a while. The kern (71 KB) and Typlet (447 KB, plus fonts) renderers in this library are much smaller.
+
 Typst and LaTeX math for [Silverbullet](https://silverbullet.md). A fork of [Silverbullet Math](https://github.com/MrMugame/silverbullet-math) that adds Typst through [wypst](https://github.com/0xpapercut/wypst).
 
 > [!CAUTION]
