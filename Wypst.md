@@ -174,7 +174,8 @@ function latex.inline(expression)
 
   return widget.new {
     display = "inline",
-    html = html
+    html = html,
+    cssClasses = { "sb-wypst-inline" }
   }
 end
 
@@ -195,7 +196,12 @@ end
 ```space-style
 @import url(".fs/Library/junlangw/Silverbullet-Wypst/katex.min.css");
 
+/* SilverBullet 3 frames inline widgets with a border and an inset box-shadow
+   ring. The sb-wypst-inline class marks this library's widgets; the :has
+   fallback covers KaTeX widgets from anywhere else in the space. */
+.sb-wypst-inline,
 .sb-lua-directive-inline:has(.katex-html) {
   border: none !important;
+  box-shadow: none !important;
 }
 ```
