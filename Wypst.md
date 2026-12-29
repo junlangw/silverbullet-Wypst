@@ -104,6 +104,9 @@ syntax.define {
   startMarker = "^\\$\\$$",
   endMarker = "^\\$\\$$",
   mode = "block",
+  startMarkerClass = "sb-latex-mark",
+  bodyClass = "sb-latex-body",
+  endMarkerClass = "sb-latex-mark",
   render = function(body)
     return latex.block(body)
   end
@@ -174,7 +177,8 @@ function latex.inline(expression)
 
   return widget.new {
     display = "inline",
-    html = html
+    html = html,
+    cssClasses = { "sb-wypst-inline" }
   }
 end
 
@@ -195,7 +199,22 @@ end
 ```space-style
 @import url(".fs/Library/junlangw/Silverbullet-Wypst/katex.min.css");
 
+/* SilverBullet 3 frames inline widgets with a border and an inset box-shadow
+   ring. The sb-wypst-inline class marks this library's widgets; the :has
+   fallback covers KaTeX widgets from anywhere else in the space. */
+.sb-wypst-inline,
 .sb-lua-directive-inline:has(.katex-html) {
   border: none !important;
+  box-shadow: none !important;
+}
+
+/* Raw $$/$ math source is only visible while the cursor is inside it, so
+   this gives the editing view a monospace face without touching the
+   rendered widget. --editor-monospace-font is SilverBullet's theme
+   variable for code faces (see
+   https://github.com/silverbulletmd/silverbullet/blob/1a4e3ad61b2ae696cdb33790a7282b5a30a5e63d/client/styles/editor.scss). */
+.sb-latex-mark,
+.sb-latex-body {
+  font-family: var(--editor-monospace-font, monospace);
 }
 ```
