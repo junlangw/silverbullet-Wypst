@@ -104,6 +104,9 @@ syntax.define {
   startMarker = "^\\$\\$$",
   endMarker = "^\\$\\$$",
   mode = "block",
+  startMarkerClass = "sb-latex-mark",
+  bodyClass = "sb-latex-body",
+  endMarkerClass = "sb-latex-mark",
   render = function(body)
     return latex.block(body)
   end
@@ -203,5 +206,15 @@ end
 .sb-lua-directive-inline:has(.katex-html) {
   border: none !important;
   box-shadow: none !important;
+}
+
+/* Raw $$/$ math source is only visible while the cursor is inside it, so
+   this gives the editing view a monospace face without touching the
+   rendered widget. --editor-monospace-font is SilverBullet's theme
+   variable for code faces (see
+   https://github.com/silverbulletmd/silverbullet/blob/1a4e3ad61b2ae696cdb33790a7282b5a30a5e63d/client/styles/editor.scss). */
+.sb-latex-mark,
+.sb-latex-body {
+  font-family: var(--editor-monospace-font, monospace);
 }
 ```
